@@ -575,6 +575,16 @@
   #cargaSemanalBody>div:first-child{display:none!important;}
   #cargaSemModo{display:none!important;}
   .tope-chip{font-size:11.5px;font-weight:700;border-radius:999px;padding:2px 9px;}
+  /* 28-nov-2026 · cada cita es una tarjeta separada (antes se leían como un solo bloque) */
+  #tabLista{background:#f4f6f9;padding-bottom:8px;}
+  #tabLista .lista-cab,#tabLista .sem-k{background:#fff;}
+  #tabLista .cita{margin:10px 12px 0;border:1px solid #cfd8e3;border-radius:12px;box-shadow:0 1px 3px rgba(11,31,58,.08);background:#fff;}
+  #tabLista .cita{border-left-width:6px;}
+  #tabLista .cita.ipr-rojo{border-left-color:#d77;} #tabLista .cita.ipr-ambar{border-left-color:#e0b56a;} #tabLista .cita.ipr-verde{border-left-color:#cfd8e3;}
+  #tabLista .cita.sem-rojo{background:#FFF8F7;}
+  #tabLista .cita:hover{box-shadow:0 3px 10px rgba(11,31,58,.12);border-color:#b8c5d3;}
+  #tabLista .cita .acciones{border-top:1px dashed #e1e7ee;padding-top:8px;margin-top:2px;}
+  #tabLista .g-cab{margin:14px 12px 0;border:0;border-radius:10px;}
   .lnk-calc{background:none;border:0;padding:0;color:var(--azul);font:600 12px Inter,sans-serif;cursor:pointer;text-decoration:underline dotted;}
   .side-h{flex-wrap:wrap;} .side-h .lnk-calc{order:3;flex-basis:100%;text-align:left;margin-top:-4px;}
   .calc{font-size:13px;line-height:1.5;color:var(--tinta);}
