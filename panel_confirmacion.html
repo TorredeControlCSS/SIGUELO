@@ -540,6 +540,41 @@
   .dif-paso{display:flex;gap:6px;align-items:center;flex-wrap:wrap;}
   .llave{border-radius:999px;padding:1px 8px;font-size:11px;font-weight:700;}
   .ck{display:flex;align-items:flex-start;gap:7px;font-size:12.5px;line-height:1.3;}
+  /* 28-nov-2026 · semáforo de Agendadas / Asistió */
+  .cita.sem{border-left-width:6px;padding-top:13px;padding-bottom:13px;}
+  .cita.sem-rojo{border-left-color:#C0392B!important;background:#FFF8F7;}
+  .cita.sem-ambar{border-left-color:#E0A526!important;}
+  .cita.sem-gris{border-left-color:#9AA8B8!important;}
+  .cita.sem-verde{border-left-color:#2E8B6A!important;}
+  .cita.sem:nth-of-type(even):not(.sem-rojo){background:#FAFBFC;}
+  .cita.sem .c-main::before,.cita.sem .c-fec::before,.cita.sem .c-senal::before{display:block;font-size:10px;font-weight:700;letter-spacing:.5px;color:#6b7886;margin-bottom:2px;flex-basis:100%;}
+  .cita.sem .c-main::before{content:'QUÉ';} .cita.sem .c-fec::before{content:'CUÁNDO';} .cita.sem .c-senal::before{content:'RENGLÓN';}
+  .sem-hora{font:800 16px var(--mono);color:var(--tinta);margin-bottom:2px;}
+  .sem-chip{display:inline-block;margin-top:4px;border-radius:999px;padding:2px 9px;font-size:11.5px;font-weight:700;white-space:nowrap;}
+  .sem-rojo .sem-chip{background:#FCEBEB;color:#A12B2B;} .sem-ambar .sem-chip{background:#FAEEDA;color:#854F0B;}
+  .sem-gris .sem-chip{background:#EEF1F5;color:#4a5866;} .sem-verde .sem-chip{background:#E1F5EE;color:#0F6E56;}
+  .sem-rojo .acciones .btn.primary{background:#A12B2B;border-color:#A12B2B;}
+  .g-cab{display:flex;align-items:center;gap:10px;padding:9px 16px;border-top:1px solid var(--linea);font-size:12.5px;color:var(--tinta2);}
+  .g-cab b{font-size:14px;color:var(--tinta);} .g-cab .g-pt{width:10px;height:10px;border-radius:50%;}
+  .g-rojo{background:#FCEBEB;} .g-rojo .g-pt{background:#C0392B;}
+  .g-ambar{background:#FFF6E5;} .g-ambar .g-pt{background:#E0A526;}
+  .g-gris{background:#F1F4F7;} .g-gris .g-pt{background:#9AA8B8;}
+  .g-verde{background:#E9F7F1;} .g-verde .g-pt{background:#2E8B6A;}
+  .sem-k{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;padding:12px 16px;border-bottom:1px solid var(--linea2);}
+  .sem-k button{border:0;border-radius:12px;padding:9px 13px;text-align:left;font:inherit;cursor:pointer;}
+  .sem-k small{display:block;font-size:11px;font-weight:700;} .sem-k b{font:800 24px var(--mono);}
+  /* Jerarquía de botones: la acción principal destaca; el resto, discretos; deshacer, aparte */
+  .acciones .btn:not(.primary){border-color:transparent;background:transparent!important;color:#1e5a9e;padding:6px 8px;}
+  .acciones .btn:not(.primary):hover{background:#eef3f9!important;}
+  .acciones .btn.btn-deshacer,.acciones .btn.btn-nota{border-color:transparent!important;background:transparent!important;}
+  .acciones .btn.btn-nota{color:#1e5a9e!important;}
+  .acciones .btn.btn-deshacer{color:#A12B2B!important;margin-left:10px;}
+  .col-side #cargaSemanalBody>div:last-child{height:360px!important;}
+  .acciones .btn.primary{min-height:40px;padding:8px 16px;margin-left:6px;}
+  /* Carga de la semana: un solo gráfico */
+  #cargaSemanalBody>div:first-child{display:none!important;}
+  #cargaSemModo{display:none!important;}
+  .tope-chip{font-size:11.5px;font-weight:700;border-radius:999px;padding:2px 9px;}
   .lnk-calc{background:none;border:0;padding:0;color:var(--azul);font:600 12px Inter,sans-serif;cursor:pointer;text-decoration:underline dotted;}
   .side-h{flex-wrap:wrap;} .side-h .lnk-calc{order:3;flex-basis:100%;text-align:left;margin-top:-4px;}
   .calc{font-size:13px;line-height:1.5;color:var(--tinta);}
@@ -754,7 +789,7 @@
     <section class="side-card" id="sideEsp" aria-label="Espacio del almacén"><div class="side-h"><h2>Espacio del almacén</h2></div><div class="side-vacio">Cargando…</div></section>
   <div class="carga-semanal" id="cargaSemanalBox" style="background:#fff;border:1px solid var(--borde-suave);border-top:none;padding:0;">
     <div id="cargaSemanalHead" style="display:flex;align-items:center;justify-content:space-between;padding:9px 14px;cursor:pointer;border-bottom:1px solid var(--borde-suave);background:var(--gris-bg);">
-      <div style="font-size:12.5px;font-weight:600;color:var(--azul-osc);">Carga de la semana<span style="display:block;font-weight:400;font-size:11px;color:#4a5866;">citas por día · línea morada = % agendado vs solicitado</span></div>
+      <div style="font-size:12.5px;font-weight:600;color:var(--azul-osc);">Carga de la semana<span style="display:block;font-weight:400;font-size:11px;color:#4a5866;">pallets por día de cita · topes 70 y 100</span><span id="cargaSemTope" class="tope-chip"></span></div>
       <div style="display:flex;align-items:center;gap:10px;">
         <select id="cargaSemModo" onclick="event.stopPropagation();" style="font-size:11.5px;padding:2px 6px;border:1px solid var(--borde-suave);border-radius:2px;">
           <option value="ambas">Todo (agendadas + entregadas)</option>
@@ -926,6 +961,23 @@ function cargaSemLunes_(ref){
   const diff = dow===0 ? -6 : (1-dow);  // retroceder al lunes
   d.setDate(d.getDate()+diff); d.setHours(12,0,0,0);
   return d;
+}
+function diasEntre_(a,b){ return Math.round((Date.parse(b+'T12:00:00')-Date.parse(a+'T12:00:00'))/86400000); }
+function diaLargo_(f){ const t=new Date(f+'T12:00:00').toLocaleDateString('es-PA',{weekday:'long',day:'2-digit',month:'2-digit'}); return t.charAt(0).toUpperCase()+t.slice(1); }
+// Semáforo por paso (28-nov-2026): en Agendadas, según la fecha de la cita; en Asistió,
+// según los días que lleva sin registrar la entrega (se cuenta desde la fecha de la cita).
+function semCita_(s,modo,hoy){
+  const f=String(s.fecha_confirmada||s.fecha_solicitada||'').slice(0,10);
+  if(!/^\d{4}-\d{2}-\d{2}$/.test(f)) return {nivel:'gris',orden:9e9,clave:'',grupo:'Sin fecha',gk:'sinfecha',chip:'Sin fecha'};
+  const d=diasEntre_(f,hoy), hora=String(s.hora_confirmada||'').slice(0,5);
+  if(modo==='ag'){
+    if(d>0) return {nivel:'rojo',orden:0,clave:f+' '+hora,grupo:'Ya pasaron · falta marcar asistencia',gk:'pasadas',chip:'Pasó hace '+d+' día'+(d===1?'':'s')};
+    if(d===0) return {nivel:'ambar',orden:1,clave:hora,grupo:'Hoy · '+diaLargo_(f),gk:f,chip:'Hoy'};
+    return {nivel:'gris',orden:2,clave:f+' '+hora,grupo:diaLargo_(f),gk:f,chip:'En '+(-d)+' día'+(d===-1?'':'s')};
+  }
+  const n=d<=1?'verde':(d<=3?'ambar':'rojo');
+  return {nivel:n,orden:-d,clave:'',grupo:{rojo:'Más de 3 días sin registrar la entrega',ambar:'2 a 3 días sin registrar',verde:'Hoy o ayer'}[n],gk:n,
+    chip:d<=0?'Asistió hoy':(d===1?'Asistió ayer':d+' días sin registrar')};
 }
 function fechaISOloc_(d){
   return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');
@@ -1176,6 +1228,34 @@ function actualizarCargaSemanal(lista){
     pointRadius:3, pointStyle:'rectRot', tension:0.2, yAxisID:'yFill', order:0, spanGaps:true });
 
   const mostrarY1 = true;  // pallets siempre
+  // 28-nov-2026 · Un solo gráfico: pallets por día (entregadas + agendadas + pedidas sin confirmar)
+  // contra los topes del calendario (70 se llena, 100 tope). Sustituye a citas + líneas.
+  const TOPE1=70, TOPE2=100;
+  const palCe=dias.map(()=>0), palAg=dias.map(()=>0), palPe=dias.map(()=>0), nCit=dias.map(()=>0);
+  (datosGrafico||[]).forEach(s=>{
+    const est=String(s.estado||'').toUpperCase().trim(), fSol=String(s.fecha_solicitada||'').slice(0,10), fAge=String(s.fecha_confirmada||'').slice(0,10);
+    const p=Number(s.cant_pallets||0);
+    if(CERRADAS.indexOf(est)>=0){ const i=dias.indexOf(fAge||fSol); if(i>=0){ palCe[i]+=p; nCit[i]++; } }
+    else if(fAge){ const i=dias.indexOf(fAge); if(i>=0){ palAg[i]+=p; nCit[i]++; } }
+    else if(['PENDIENTE','SOLICITADA','EN ANALISIS','REPROGRAMADA','REMANENTE'].indexOf(est)>=0){ const i=dias.indexOf(fSol); if(i>=0) palPe[i]+=p; }
+  });
+  const r1=v=>Math.round(v*10)/10;
+  window._cargaInfo=dias.map((f,i)=>({citas:nCit[i], conf:r1(palCe[i]+palAg[i]), pend:r1(palPe[i]), fill:datFill[i]}));
+  let sobre=0;
+  dias.forEach((f,i)=>{
+    const t=palCe[i]+palAg[i];
+    const est=t>=TOPE2?'LLENO':(t>=TOPE1?'casi':(nCit[i]||palPe[i]?'libre':'—'));
+    if(t>=TOPE2) sobre++;
+    labels[i]=[labels[i], est];
+  });
+  ds.length=0;
+  ds.push({ type:'bar', label:'Entregadas / asistió', data:palCe.map(r1), stack:'p', backgroundColor:'#A9BFAA', borderColor:'#8aa48b', borderWidth:1, yAxisID:'y', order:3 });
+  ds.push({ type:'bar', label:'Agendadas', data:palAg.map(r1), stack:'p', backgroundColor:'#2F68A8', borderColor:'#0C447C', borderWidth:1, yAxisID:'y', order:2 });
+  ds.push({ type:'bar', label:'Pedidas sin confirmar', data:palPe.map(r1), stack:'p', backgroundColor:'#EEF1F5', borderColor:'#8C99A8', borderWidth:1.2, yAxisID:'y', order:1 });
+  ds.push({ type:'line', label:TOPE1+' · se llena', data:dias.map(()=>TOPE1), stack:'t1', borderColor:'#E0A526', borderWidth:1.6, borderDash:[5,3], pointRadius:0, yAxisID:'y', order:0 });
+  ds.push({ type:'line', label:TOPE2+' · tope', data:dias.map(()=>TOPE2), stack:'t2', borderColor:'#C0392B', borderWidth:1.6, borderDash:[5,3], pointRadius:0, yAxisID:'y', order:0 });
+  const tc=document.getElementById('cargaSemTope');
+  if(tc){ tc.textContent=sobre?(sobre+' día'+(sobre===1?'':'s')+' sobre el tope'):'Ningún día sobre el tope'; tc.style.background=sobre?'#FCEBEB':'#E1F5EE'; tc.style.color=sobre?'#A12B2B':'#0F6E56'; }
 
   // ===== Gráfico independiente de PENDIENTES POR CONFIRMAR (barra apilada única) =====
   const pendData = {
@@ -1214,16 +1294,19 @@ function actualizarCargaSemanal(lista){
           callbacks:{ label:function(item){
             var lbl=item.dataset.label||'';
             if(item.dataset.yAxisID==='yFill'){ return lbl+': '+(item.parsed.y==null?'—':item.parsed.y+'%'); }
-            return lbl+': '+item.parsed.y;
+            return lbl+': '+item.parsed.y+' pallets';
+          }, footer:function(items){
+            const k=window._cargaInfo&&window._cargaInfo[items[0].dataIndex]; if(!k) return '';
+            return k.citas+' citas · '+k.conf+' pallets confirmados'+(k.pend?' · '+k.pend+' pedidos sin confirmar':'')+(k.fill==null?'':' · '+k.fill+' % agendado vs pedido');
           } }
         }
       },
       scales:{
-        x:{ stacked:true, ticks:{ font:{size:11} }, grid:{ display:false } },
+        x:{ stacked:true, ticks:{ font:{size:10}, maxRotation:0, minRotation:0, autoSkip:false }, grid:{ display:false } },
         y:{ stacked:true, type:'linear', position:'left', beginAtZero:true, grace:'15%',
-            title:{ display:true, text:'Citas (día)', font:{size:11} },
+            title:{ display:true, text:'Pallets por día', font:{size:11} },
             ticks:{ font:{family:'Consolas,monospace'}, precision:0 } },
-        y1:{ type:'linear', position:'right', beginAtZero:true, grace:'15%', display:mostrarY1,
+        y1:{ type:'linear', position:'right', beginAtZero:true, grace:'15%', display:false,
              title:{ display:true, text:'Pallets', font:{size:11} },
              ticks:{ font:{family:'Consolas,monospace'} }, grid:{ drawOnChartArea:false } },
         yFill:{ type:'linear', position:'right', min:0, max:118, display:false,
@@ -1441,7 +1524,19 @@ function render(){
   const nomVista={PENDIENTE:'Solicitadas · por confirmar',ANALISIS:'En análisis · espera visto bueno',AGENDADA:'Agendadas',ASISTIO:'Asistió · falta registrar la entrega',DIFERIDA:'Diferidas',URGENTE:'Recepción urgente (IPR ≥75)',VENCE:'OC por vencer',REPROGRAMADA:'Reprogramadas'}[filtroEstado]||'Todas las citas';
   const nomOrden={ipr:'IPR',fsol:'fecha solicitada',venc:'vencimiento de la OC',antig:'antigüedad'}[_ordenLista.campo]||'IPR';
   const cab='<div class="lista-cab"><h2>'+esc(nomVista)+' · '+lista.length+' cita'+(lista.length===1?'':'s')+'</h2><span>orden: '+nomOrden+(_ordenLista.dir==='asc'?' ↑':' ↓')+' · clic en el IPR explica la prioridad · clic en la cobertura abre el detalle</span></div>';
-  cont.innerHTML=bannerHist+cab+lista.map((s,idx)=>{
+  const vEst=String((document.getElementById('filtroEstadoSel')||{}).value||'').toUpperCase();
+  const semModo=verHistorico?'':((filtroEstado==='AGENDADA'||vEst==='AGENDADA')?'ag':((filtroEstado==='ASISTIO'||vEst==='ASISTIO')?'as':''));
+  let grupoPrevio=null, semK='';
+  if(semModo){
+    const hoyIso=fechaISOloc_(new Date());
+    lista.forEach(s=>{ s._sem=semCita_(s,semModo,hoyIso); });
+    lista.sort((a,b)=>(a._sem.orden-b._sem.orden)||String(a._sem.clave).localeCompare(String(b._sem.clave))||(Number(b.ipr||0)-Number(a.ipr||0)));
+    if(semModo==='as'){
+      const k=n=>lista.filter(s=>s._sem.nivel===n).length;
+      semK='<div class="sem-k"><button type="button" style="background:#FCEBEB;color:#791F1F;" onclick="document.querySelector(\'.g-rojo\')&&document.querySelector(\'.g-rojo\').scrollIntoView({block:\'start\',behavior:\'smooth\'})"><small>MÁS DE 3 DÍAS SIN REGISTRAR</small><b>'+k('rojo')+'</b></button><button type="button" style="background:#FAEEDA;color:#854F0B;" onclick="document.querySelector(\'.g-ambar\')&&document.querySelector(\'.g-ambar\').scrollIntoView({block:\'start\',behavior:\'smooth\'})"><small>2 A 3 DÍAS</small><b>'+k('ambar')+'</b></button><button type="button" style="background:#E1F5EE;color:#0F6E56;" onclick="document.querySelector(\'.g-verde\')&&document.querySelector(\'.g-verde\').scrollIntoView({block:\'start\',behavior:\'smooth\'})"><small>HOY O AYER</small><b>'+k('verde')+'</b></button></div>';
+    }
+  }
+  cont.innerHTML=bannerHist+cab+semK+lista.map((s,idx)=>{
     const estadoU=String(s.estado||'').toUpperCase();
     const CERRADA=['ENTREGADA','ENTREGADO','CANCELADA'].indexOf(estadoU)>=0;
     // Semaforo por IPR (umbral acordado): >=75 rojo, 50-74 ambar, <50 verde.
@@ -1642,9 +1737,16 @@ function render(){
       const vc=vencida?'mal':(dv!=null && dv<=7?'warn':'ok');
       vencHtml=`<span class="c-venc ${vc}" title="Vencimiento de la OC: ${esc(String(s.venc.fecha).slice(0,10))}">${vencida?'OC vencida hace '+Math.abs(dv)+' d':(dv!=null?'OC vence en '+dv+' d':'OC vence '+fmtDM_(String(s.venc.fecha).slice(0,10)))}</span>`;
     }
+    let cabG='';
+    if(semModo && s._sem.gk!==grupoPrevio){
+      grupoPrevio=s._sem.gk;
+      const nG=lista.filter(x=>x._sem.gk===s._sem.gk).length;
+      cabG='<div class="g-cab g-'+s._sem.nivel+'"><span class="g-pt"></span><b>'+esc(s._sem.grupo)+'</b><span>'+nG+' cita'+(nG===1?'':'s')+'</span></div>';
+    }
+    const semCls=semModo?(' sem sem-'+s._sem.nivel):'';
     const estCls={AGENDADA:'agendada',ASISTIO:'asistio','EN ANALISIS':'analisis',DIFERIDA:'diferida',NO_ASISTIO:'no',CANCELADA:'no',REPROGRAMADA:'repro',ENTREGADO:'asistio',ENTREGADA:'asistio'}[estadoU.trim()]||'';
-    return `
-    <div class="cita ${cls}${estadoU.trim()==='EN ANALISIS'?' en-analisis':''}" data-id="${esc(s.id)}">
+    return cabG+`
+    <div class="cita ${cls}${estadoU.trim()==='EN ANALISIS'?' en-analisis':''}${semCls}" data-id="${esc(s.id)}">
       <div class="ipr-box ${cls}" ${CERRADA?'':`data-ipr="${idx}" title="¿Por qué este IPR?"`}><div class="n">${s.ipr}</div><div class="cola">${colaTxt}</div></div>
       <div class="c-main">
         <div class="cita-nombre">${esc(s.empresa)}</div>
@@ -1652,7 +1754,7 @@ function render(){
         <div class="c-chips"><span class="c-oc">OC ${esc(s.oc)}</span><span class="pill est-${estCls}">${esc(estadoU.trim()==='EN ANALISIS'?'EN ANÁLISIS':s.estado)}</span>${chipsCita_(s,estadoU,CERRADA||AVANZADA)}</div>
       </div>
       <div class="c-qty"><b>${num(s.cant_unidades)}</b> u<small>${num(s.cant_bultos)} bultos · ${num(s.cant_pallets)} pallets</small></div>
-      <div class="c-fec"><span class="c-lbl">Pedida para</span> <b>${fSol?fmtDM_(fSol):'—'}</b><small>${fAge?('agendada '+fmtDM_(fAge)+(s.hora_confirmada?' · '+esc(String(s.hora_confirmada).slice(0,5)):'')):'sin agendar'}${s.marca_temporal?' · pidió '+fmtDM_(String(s.marca_temporal).slice(0,10)):''}</small>${vencHtml}</div>
+      <div class="c-fec">${semModo?'<div class="sem-hora">'+(fAge?fmtDM_(fAge):'')+(s.hora_confirmada?' · '+esc(String(s.hora_confirmada).slice(0,5)):'')+'</div><span class="sem-chip">'+esc(s._sem.chip)+'</span><br>':''}<span class="c-lbl">Pedida para</span> <b>${fSol?fmtDM_(fSol):'—'}</b><small>${fAge?('agendada '+fmtDM_(fAge)+(s.hora_confirmada?' · '+esc(String(s.hora_confirmada).slice(0,5)):'')):'sin agendar'}${s.marca_temporal?' · pidió '+fmtDM_(String(s.marca_temporal).slice(0,10)):''}</small>${vencHtml}</div>
       ${senalHtml}
       <div class="acciones">${accionesCompactas_(acciones)}</div>
     </div>`;
