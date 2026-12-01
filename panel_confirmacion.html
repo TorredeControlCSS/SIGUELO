@@ -540,6 +540,55 @@
   .dif-paso{display:flex;gap:6px;align-items:center;flex-wrap:wrap;}
   .llave{border-radius:999px;padding:1px 8px;font-size:11px;font-weight:700;}
   .ck{display:flex;align-items:flex-start;gap:7px;font-size:12.5px;line-height:1.3;}
+  /* 01-dic · espacio del almacén con cifras + modal de reservados */
+  .esp-amb{border-top:1px solid var(--linea2);padding-top:10px;margin-top:10px;}
+  .esp-amb.pri{border-top:0;margin-top:0;padding-top:0;}
+  .esp-t{display:flex;align-items:baseline;gap:6px;font-size:13px;font-weight:700;}
+  .esp-t .pct{margin-left:auto;font:800 18px Inter,sans-serif;}
+  .esp-s{font-size:11.5px;color:var(--tinta2);margin:1px 0 6px;}
+  .esp-barra{position:relative;display:flex;height:14px;border-radius:7px;background:#E8EDF2;cursor:pointer;margin-top:4px;}
+  .esp-barra i{display:block;height:100%;}
+  .esp-barra i:first-child{border-radius:7px 0 0 7px;}
+  .esp-barra .tope{position:absolute;top:-4px;bottom:-4px;width:2px;background:var(--navy);}
+  .esp-barra .tope b{position:absolute;top:-15px;left:50%;transform:translateX(-50%);font:600 10px Inter;color:var(--navy);white-space:nowrap;}
+  .esp-ley{list-style:none;margin:8px 0 0;padding:0;font-size:12px;}
+  .esp-ley li{display:flex;align-items:center;gap:7px;padding:2px 4px;margin:0 -4px;border-radius:6px;}
+  .esp-ley li.clic{cursor:pointer;} .esp-ley li.clic:hover{background:#F6F8FA;}
+  .esp-ley i{width:10px;height:10px;border-radius:3px;flex:none;}
+  .esp-ley .v{margin-left:auto;font-weight:700;font-variant-numeric:tabular-nums;white-space:nowrap;}
+  .esp-ley .v small{font-weight:500;color:var(--tinta2);}
+  .esp-ley .sub{display:block;font-size:11px;color:var(--tinta2);font-weight:400;}
+  .esp-que{font-size:11.5px;color:var(--tinta2);background:#F6F8FA;border-radius:8px;padding:7px 9px;margin-top:10px;line-height:1.45;}
+  .esp-ver{margin-top:8px;width:100%;border:1px solid #C9D6E6;background:#F3F7FC;color:var(--navy);border-radius:9px;padding:8px 10px;font:700 12.5px Inter,sans-serif;cursor:pointer;display:flex;justify-content:space-between;align-items:center;}
+  .esp-ver:hover{background:#E6EFF9;}
+  .modal.ancho{max-width:1000px;}
+  .rsv-tabs{display:flex;gap:6px;margin-bottom:10px;flex-wrap:wrap;}
+  .rsv-tabs button{border:1px solid var(--linea);background:#fff;border-radius:999px;padding:6px 12px;font:600 12.5px Inter,sans-serif;cursor:pointer;color:var(--tinta);}
+  .rsv-tabs button.on{background:var(--navy);border-color:var(--navy);color:#fff;}
+  .rsv-def{font-size:12px;color:var(--tinta2);margin:0 0 10px;line-height:1.45;}
+  .rsv-bk{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin-bottom:10px;}
+  .rsv-bk button{border:1px solid var(--linea);border-radius:10px;padding:7px 9px;cursor:pointer;background:#fff;text-align:left;font-family:Inter,sans-serif;}
+  .rsv-bk button.on{outline:2px solid var(--navy);}
+  .rsv-bk .l{font-size:11.5px;color:var(--tinta2);display:flex;align-items:center;gap:6px;}
+  .rsv-bk .l i{width:9px;height:9px;border-radius:50%;}
+  .rsv-bk .n{font:800 16px Inter,sans-serif;margin-top:2px;color:var(--tinta);}
+  .rsv-bk .n small{font:500 11px Inter,sans-serif;color:var(--tinta2);}
+  .rsv-buscar{width:100%;border:1px solid var(--linea);border-radius:8px;padding:7px 10px;font:13px Inter,sans-serif;margin-bottom:8px;}
+  .rsv-tabla{width:100%;border-collapse:collapse;font-size:12.5px;}
+  .rsv-tabla th{text-align:left;font-size:10.5px;text-transform:uppercase;letter-spacing:.03em;color:var(--tinta2);padding:6px 7px;border-bottom:1px solid var(--linea);white-space:nowrap;position:sticky;top:0;background:#fff;}
+  .rsv-tabla td{padding:6px 7px;border-bottom:1px solid var(--linea2);vertical-align:top;}
+  .rsv-tabla .n{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap;}
+  .rsv-tabla tr.ren{cursor:pointer;} .rsv-tabla tr.ren:hover td{background:#F8FAFC;}
+  .rsv-tabla tr.f8 td{background:#FBFCFD;font-size:12px;padding:4px 7px;}
+  .rsv-d{display:inline-block;min-width:50px;text-align:center;border-radius:999px;padding:2px 7px;font:700 11.5px Inter,sans-serif;color:#fff;}
+  .rsv-d.d0{background:#1D9E75;} .rsv-d.d1{background:#E0A526;color:#3d2a00;} .rsv-d.d2{background:#E07A26;} .rsv-d.d3{background:#C8372D;}
+  .rsv-fecha{display:block;font-size:11px;color:var(--tinta2);margin-top:2px;white-space:nowrap;}
+  .rsv-cod{font:600 11.5px var(--mono);color:var(--tinta2);}
+  .rsv-desc{display:block;max-width:380px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
+  .rsv-mix{display:flex;height:5px;border-radius:3px;overflow:hidden;width:80px;background:#E8EDF2;margin:3px 0 0 auto;}
+  .rsv-tipo{font:700 10px Inter,sans-serif;border-radius:5px;padding:1px 5px;background:#E8EDF2;}
+  .rsv-tipo.U{background:#FBE3E1;color:#8a1f17;}
+  @media (max-width:700px){ .rsv-bk{grid-template-columns:repeat(2,1fr);} .rsv-desc{max-width:170px;} .rsv-hm{display:none;} }
   /* 28-nov-2026 · semáforo de Agendadas / Asistió */
   .cita.sem{border-left-width:6px;padding-top:13px;padding-bottom:13px;}
   .cita.sem-rojo{border-left-color:#C0392B!important;background:#FFF8F7;}
@@ -2170,29 +2219,98 @@ function dvbPintarLado_(){
       :'<div class="side-vacio">Ningún diferido espera visto bueno'+(dvbSinLlave2_().length?' · <b>'+dvbSinLlave2_().length+' diferidas sin segunda llave</b>':'')+'. Hoy no hay citas en estado «Diferida»: los diferidos anteriores están cerrados (historial en <a href="#" onclick="irTab(\'diferidos\');return false;">Diferidos</a>). Para proponer uno: botón «Proponer diferido» de la cita.</div>');
   const es=document.getElementById('sideEsp'), f=(j.espacio||{}).frio, s=(j.espacio||{}).seco;
   if(es && f){
-    const pct=Number(f.pct||0), cap=Number(f.cap||187.5), m3h=0.0724;
-    const pRes=Math.min(pct, Math.max(0,(Number(f.reservado||0)-Number(f.res7||0))*m3h/cap*100));
-    const pR7=Math.min(pct-pRes, Number(f.res7||0)*m3h/cap*100);
-    const pOc=Math.max(0,pct-pRes-pR7);
-    es.innerHTML='<div class="side-h"><h2>Espacio del almacén</h2><button type="button" class="lnk-calc" onclick="abrirCalculoEspacio()" title="Fuentes y fórmulas del estimado">¿Cómo se calcula?</button><span style="font-size:11.5px;color:var(--tinta2);margin-left:auto;">estimado · '+(function(g){ g=String(g||''); return g?esc(g.slice(8,10)+'/'+g.slice(5,7)+' '+g.slice(11,16)):'—'; })((j._meta&&j._meta.generado)||j.generado)+'</span></div>'+
-      '<div style="font-size:12.5px;font-weight:600;">Cuartos fríos · '+Math.round(pct)+' % <span style="font-weight:400;color:var(--tinta2);">('+num(f.hieleras)+' hieleras · '+num(f.m3)+' de '+num(cap)+' m³)</span></div>'+
-      '<div class="barra" role="img" aria-label="Ocupación de cuartos fríos '+Math.round(pct)+' por ciento"><i style="width:'+pOc+'%;background:#7fa7d6"></i><i style="width:'+pRes+'%;background:#f0c26a"></i><i style="width:'+pR7+'%;background:#e5797a"></i></div>'+
-      '<div class="leyenda"><span style="color:#3d6da8;">■ ocupado</span><span style="color:#8a5a00;">■ reservado</span><span style="color:#a12b2b;">■ reservado &gt; 7 días: '+num(f.res7)+' hieleras</span></div>'+
-      (s?dvbSecoHtml_(s):'')+
+    const g=String((j._meta&&j._meta.generado)||j.generado||'');
+    es.innerHTML='<div class="side-h"><h2>Espacio del almacén</h2><button type="button" class="lnk-calc" onclick="abrirCalculoEspacio()" title="Fuentes y fórmulas del estimado">¿Cómo se calcula?</button><span style="font-size:11.5px;color:var(--tinta2);margin-left:auto;">estimado · '+(g?esc(g.slice(8,10)+'/'+g.slice(5,7)+' '+g.slice(11,16)):'—')+'</span></div>'+
+      dvbAmbHtml_('frio',f,true)+(s?dvbAmbHtml_('seco',s,false):'')+
+      '<div class="esp-que"><b>Reservado</b> = unidades asignadas a una Forma 8 que todavía no se despachan: ocupan espacio aunque ya no son inventario libre. La antigüedad se cuenta desde la <b>fecha de asignación</b> de la F8.</div>'+
+      '<button type="button" class="esp-ver" onclick="abrirReservados(\'frio\')">Ver renglones reservados y su antigüedad <span>→</span></button>'+
       '<div class="nota-suave">Ese espacio se recupera despachando las Formas 8 reservadas, no difiriendo entregas.</div>';
   }
 }
-function dvbSecoHtml_(s){
-  const pos=Number(s.pos||4800), pal=Number(s.pallets||0);
-  if(!(pal>0)) return '<div style="font-size:12.5px;font-weight:600;">Seco · reservas &gt; 7 días</div><div style="font-size:12.5px;"><b style="font-family:var(--mono);">'+num(s.res7)+'</b> pallets en '+num(s.ren7)+' renglones · ≈ '+s.pct7+' % de '+num(pos)+' posiciones</div>';
-  const pct=pal/pos*100, escala=Math.max(pal,pos);
-  const r7=Math.min(pal,Number(s.res7||0)), rv=Math.max(0,Math.min(pal-r7,Number(s.reservado||0)-r7)), oc=Math.max(0,pal-r7-rv);
-  const w=x=>(x/escala*100).toFixed(2)+'%';
-  return '<div style="font-size:12.5px;font-weight:600;">Seco · '+Math.round(pct)+' % <span style="font-weight:400;color:var(--tinta2);">(≈ '+num(pal)+' pallets · '+num(pos)+' posiciones de rack)</span></div>'+
-    '<div class="barra" style="position:relative;" role="img" aria-label="Seco: '+num(pal)+' pallets frente a '+num(pos)+' posiciones"><i style="width:'+w(oc)+';background:#7fa7d6"></i><i style="width:'+w(rv)+';background:#f0c26a"></i><i style="width:'+w(r7)+';background:#e5797a"></i>'+
-      (pal>pos?'<span title="Capacidad de rack" style="position:absolute;top:-3px;bottom:-3px;left:'+w(pos)+';width:2px;background:#0b1f3a;"></span>':'')+'</div>'+
-    '<div class="leyenda"><span style="color:#3d6da8;">■ inventario</span><span style="color:#8a5a00;">■ reservado</span><span style="color:#a12b2b;">■ reservado &gt; 7 días: '+num(s.res7)+' pallets en '+num(s.ren7)+' renglones</span>'+(pal>pos?'<span>| capacidad de rack</span>':'')+'</div>'+
-    '<div style="font-size:11.5px;color:var(--tinta2);margin-top:-4px;">Estimado con el maestro de empaque: '+num(s.renglones)+' renglones con dato de pallet; '+num(s.sinDato)+' sin dato no se cuentan.'+(pal>pos?' El inventario supera las posiciones de rack: hay mercancía en piso o empaques del maestro por revisar.':'')+'</div>';
+/* 01-dic · un ambiente de la tarjeta: barra y leyenda con cifras (hieleras o pallets). */
+function dvbAmbHtml_(a,x,pri){
+  const fr=a==='frio', u=fr?'hieleras':'pallets';
+  const tot=Number(fr?x.hieleras:x.pallets)||0, res=Math.min(tot,Number(x.reservado)||0), r7=Math.min(res,Number(x.res7)||0);
+  const r07=Math.max(0,res-r7), libre=Math.max(0,tot-res);
+  const cap=fr?Math.round(Number(x.cap||187.5)/0.0724):Number(x.pos||4800);
+  const pct=Number(x.pct)||0;
+  // En seco la barra va en posiciones de rack (cada pallet empezado ocupa una posición), igual que el %.
+  const k=(!fr && tot>0 && Number(x.posiciones)>0)?Number(x.posiciones)/tot:1;
+  const escala=Math.max(cap,tot*k), w=v=>(v*k/escala*100).toFixed(2)+'%';
+  const det=x.det||[], viejo=det.find(o=>o.max>DVB_DIAS_RES&&o.desde);
+  const color=pct>100?'#C8372D':pct>=80?'#B26B00':'var(--navy)';
+  if(!(tot>0)) return '';
+  return '<div class="esp-amb'+(pri?' pri':'')+'">'+
+    '<div class="esp-t">'+(fr?'Cuartos fríos':'Seco')+'<span class="pct" style="color:'+color+'">'+Math.round(pct)+' %</span></div>'+
+    '<div class="esp-s">'+(fr?num(tot)+' hieleras de '+num(cap)+' ('+num(x.m3)+' de '+num(x.cap||187.5)+' m³)':num(tot)+' pallets · ≈ '+num(x.posiciones)+' posiciones de '+num(cap)+' en rack')+'</div>'+
+    '<div class="esp-barra" onclick="abrirReservados(\''+a+'\')" title="Ver renglones reservados" role="img" aria-label="'+(fr?'Cuartos fríos':'Seco')+' '+Math.round(pct)+' por ciento" style="margin-top:'+(!fr&&tot*k>cap?'18px':'4px')+'">'+
+      '<i style="width:'+w(libre)+';background:#3B7DD8"></i><i style="width:'+w(r07)+';background:#E0A526"></i><i style="width:'+w(r7)+';background:#C8372D"></i>'+
+      (tot*k>cap?'<span class="tope" style="left:'+(cap/escala*100).toFixed(2)+'%"><b>'+num(cap)+' posiciones</b></span>':'')+'</div>'+
+    '<ul class="esp-ley">'+
+      '<li><i style="background:#3B7DD8"></i>Inventario libre<span class="v">'+num(libre)+' <small>'+u+'</small></span></li>'+
+      '<li class="clic" onclick="abrirReservados(\''+a+'\',\'r07\')" title="Ver renglones"><i style="background:#E0A526"></i>Reservado 0–7 días<span class="v">'+num(r07)+' <small>'+u+'</small></span></li>'+
+      '<li class="clic" onclick="abrirReservados(\''+a+'\',\'r7\')" title="Ver renglones"><i style="background:#C8372D"></i><span>Reservado &gt; 7 días · '+num(x.ren7)+' renglones'+(viejo?'<span class="sub">la más vieja desde '+esc(viejo.desde)+' ('+viejo.max+' días)</span>':'')+'</span><span class="v">'+num(r7)+' <small>'+u+'</small></span></li>'+
+    '</ul>'+
+    (fr?'':'<div style="font-size:11px;color:var(--tinta2);margin-top:4px;">'+num(x.renglones)+' renglones con dato de pallet; '+num(x.sinDato)+' sin dato no se cuentan.'+(tot*k>cap?' Supera las posiciones de rack: hay mercancía en piso o empaques del maestro por revisar.':'')+'</div>')+
+  '</div>';
+}
+const DVB_DIAS_RES=7;
+const RSV={a:'frio',f:null,q:'',ab:{}};
+const RSV_BK=[['0–7 días',0,7,'#1D9E75'],['8–30 días',8,30,'#E0A526'],['31–90 días',31,90,'#E07A26'],['Más de 90 días',91,1e9,'#C8372D']];
+function rsvCls_(d){ return d==null||d<=7?'d0':d<=30?'d1':d<=90?'d2':'d3'; }
+function abrirReservados(a,f){
+  if(!(DVB.j&&DVB.j.espacio)){ toast('Todavía no carga la copia del espacio del almacén. Intente en unos segundos.','info'); return; }
+  RSV.a=a||'frio'; RSV.f=f||null; RSV.q=''; RSV.ab={};
+  document.getElementById('modalTitulo').textContent='Renglones reservados · pendientes de despacho';
+  document.querySelector('#overlay .modal').classList.add('ancho');
+  rsvPintar_(); abrirModal();
+}
+function rsvPintar_(){
+  const E=DVB.j.espacio||{}, X=E[RSV.a]||{}, fr=RSV.a==='frio', u=fr?'hieleras':'pallets', U=fr?'Hieleras':'Pallets';
+  const n1=v=>Number(v||0).toLocaleString('es-PA',{maximumFractionDigits:1});
+  const det=X.det||[];
+  const enBk=(o,b)=>{ const d=o.max==null?0:o.max; return d>=b[1]&&d<=b[2]; };
+  let L=det;
+  if(RSV.f==='r07') L=L.filter(o=>o.e-o.e7>0.05);
+  else if(RSV.f==='r7') L=L.filter(o=>o.e7>0.05);
+  else if(RSV.f&&RSV.f[0]==='b') L=L.filter(o=>enBk(o,RSV_BK[+RSV.f[1]]));
+  if(RSV.q){ const q=RSV.q.toLowerCase(); L=L.filter(o=>(o.c+' '+o.d+' '+(o.f8||[]).map(s=>s[0]+' '+s[1]).join(' ')).toLowerCase().includes(q)); }
+  const rG=String((E.reservas||{}).generado||''), rd=rG?new Date(rG):null;
+  const filtroTxt={r07:'reservado 0–7 días',r7:'reservado con más de 7 días'}[RSV.f]||(RSV.f&&RSV.f[0]==='b'?RSV_BK[+RSV.f[1]][0]:'');
+  const filas=L.map(o=>{
+    const ab=RSV.ab[o.c], mx=o.e>0?Math.min(100,o.e7/o.e*100):0;
+    let t='<tr class="ren" data-c="'+esc(o.c)+'">'+
+      '<td><span class="rsv-d '+rsvCls_(o.max)+'">'+(o.max==null?'0–3 d':o.max+' d')+'</span>'+(o.desde?'<span class="rsv-fecha">desde '+esc(o.desde)+'</span>':'<span class="rsv-fecha">reciente</span>')+'</td>'+
+      '<td><span class="rsv-cod">'+esc(o.c)+'</span> '+(ab?'▾':'▸')+'<span class="rsv-desc" title="'+esc(o.d)+'">'+esc(o.d)+'</span></td>'+
+      '<td class="n">'+num(o.u)+' u</td>'+
+      '<td class="n"><b>'+n1(o.e)+'</b><div class="rsv-mix" title="Rojo: parte con más de 7 días"><span style="width:'+(100-mx)+'%;background:#E0A526"></span><span style="width:'+mx+'%;background:#C8372D"></span></div></td>'+
+      '<td class="n rsv-hm">'+n1(o.e7)+'</td><td class="n">'+(o.nf8||0)+'</td></tr>';
+    if(ab){
+      t+=(o.f8||[]).map(s=>'<tr class="f8"><td><span class="rsv-d '+rsvCls_(s[3])+'" style="min-width:0">'+s[3]+' d</span><span class="rsv-fecha">'+esc(s[5]||'')+'</span></td>'+
+        '<td colspan="2">'+esc(s[0])+' · <span class="rsv-cod">'+esc(s[1])+'</span> <span class="rsv-tipo '+esc(s[4])+'">'+(s[4]==='U'?'URGENCIA':'MENSUAL')+'</span></td>'+
+        '<td class="n">'+num(s[2])+' u</td><td class="rsv-hm"></td><td></td></tr>').join('');
+      if((o.nf8||0)>(o.f8||[]).length) t+='<tr class="f8"><td></td><td colspan="5" style="color:var(--tinta2);">… y '+(o.nf8-o.f8.length)+' Formas 8 más (ver el Motor de Asignación).</td></tr>';
+      if(o.u03>0) t+='<tr class="f8"><td><span class="rsv-d d0" style="min-width:0">0–3 d</span></td><td colspan="2" style="color:var(--tinta2);">Reservas recientes: todavía no figuran con fecha en el Motor</td><td class="n">'+num(o.u03)+' u</td><td class="rsv-hm"></td><td></td></tr>';
+    }
+    return t; }).join('');
+  document.getElementById('modalBody').innerHTML=
+    '<div class="rsv-tabs">'+['frio','seco'].map(k=>{ const x=E[k]||{}; return '<button type="button" data-a="'+k+'" class="'+(k===RSV.a?'on':'')+'">'+(k==='frio'?'Cuartos fríos':'Seco')+' · '+num(x.ren||(x.det||[]).length)+' renglones · '+num(x.reservado)+' '+(k==='frio'?'hieleras':'pallets')+'</button>'; }).join('')+'</div>'+
+    '<div class="rsv-def">Unidades asignadas en Formas 8 que siguen en el almacén. <b>Antigüedad</b> = días desde la fecha de asignación de la F8 más vieja del renglón. El Motor publica con fecha las F8 de más de '+((E.reservas||{}).umbral||3)+' días; lo más reciente se muestra como «0–3 días».'+(rd&&!isNaN(rd)?' Reservas al '+rd.toLocaleString('es-PA',{day:'2-digit',month:'2-digit',hour:'2-digit',minute:'2-digit'})+'.':'')+'</div>'+
+    '<div class="rsv-bk">'+RSV_BK.map((b,i)=>{ const s=det.filter(o=>enBk(o,b)); return '<button type="button" data-f="b'+i+'" class="'+(RSV.f==='b'+i?'on':'')+'"><div class="l"><i style="background:'+b[3]+'"></i>'+b[0]+'</div><div class="n">'+s.length+' <small>renglones · '+n1(s.reduce((v,o)=>v+o.e,0))+' '+u+'</small></div></button>'; }).join('')+'</div>'+
+    '<input class="rsv-buscar" id="rsvQ" type="search" placeholder="Buscar renglón, descripción, unidad ejecutora o número de F8" value="'+esc(RSV.q)+'">'+
+    (filtroTxt?'<div class="rsv-def" style="margin-top:-2px;">Filtro: <b>'+esc(filtroTxt)+'</b> · <a href="#" id="rsvTodos">ver todos</a></div>':'')+
+    '<div style="overflow:auto;max-height:calc(85vh - 330px);min-height:200px;"><table class="rsv-tabla"><thead><tr><th>Antigüedad</th><th>Renglón</th><th class="n">Reservado</th><th class="n">'+U+'</th><th class="n rsv-hm">&gt; 7 días</th><th class="n">F8</th></tr></thead><tbody>'+
+     (filas||'<tr><td colspan="6" style="text-align:center;color:var(--tinta2);padding:18px;">Sin renglones con este filtro.</td></tr>')+'</tbody></table></div>'+
+    '<div class="rsv-def" style="margin:10px 0 0;">'+L.length+' de '+det.length+' renglones, del más viejo al más nuevo. Clic en un renglón para ver sus Formas 8 con la fecha de asignación.'+(X.sinDatoRes?' '+(X.sinDatoRes===1?'1 renglón reservado sin dato de empaque no se cuenta.':X.sinDatoRes+' renglones reservados sin dato de empaque no se cuentan.'):'')+'</div>'+
+    '<div style="display:flex;justify-content:flex-end;margin-top:12px;"><button class="btn primary" type="button" id="rsvCerrar">Cerrar</button></div>';
+  const mb=document.getElementById('modalBody');
+  mb.querySelectorAll('.rsv-tabs button').forEach(b=>b.addEventListener('click',()=>{ RSV.a=b.dataset.a; RSV.f=null; RSV.ab={}; rsvPintar_(); }));
+  mb.querySelectorAll('.rsv-bk button').forEach(b=>b.addEventListener('click',()=>{ RSV.f=(RSV.f===b.dataset.f?null:b.dataset.f); rsvPintar_(); }));
+  mb.querySelectorAll('tr.ren').forEach(r=>r.addEventListener('click',()=>{ const c=r.dataset.c; RSV.ab[c]=!RSV.ab[c]; rsvPintar_(); }));
+  const t=document.getElementById('rsvTodos'); if(t) t.addEventListener('click',e=>{ e.preventDefault(); RSV.f=null; rsvPintar_(); });
+  const q=document.getElementById('rsvQ');
+  q.addEventListener('input',()=>{ clearTimeout(RSV.tq); RSV.tq=setTimeout(()=>{ RSV.q=q.value.trim(); const p=q.selectionStart; rsvPintar_(); const q2=document.getElementById('rsvQ'); q2.focus(); try{ q2.setSelectionRange(p,p); }catch(e){} },180); });
+  document.getElementById('rsvCerrar').addEventListener('click',cerrarModal);
 }
 function abrirCalculoEspacio(idCita){
   const j=DVB.j||{}, f=(j.espacio||{}).frio||{}, s=(j.espacio||{}).seco||{};
@@ -2217,9 +2335,10 @@ function abrirCalculoEspacio(idCita){
     '<div class="f"><b>Hieleras</b> = Σ<sub>i</sub> ( S<sub>i</sub> ÷ H<sub>i</sub> )<br><b>Volumen</b> = Hieleras × 0.0724 m³<br><b>Ocupación</b> = Volumen ÷ 187.5 m³ (5 cuartos fríos)</div>'+
     '<div class="hoy">Hoy: '+n(f.hieleras)+' hieleras × 0.0724 = '+n(f.m3,1)+' m³ → '+n(f.m3,1)+' ÷ 187.5 = <b>'+n(f.pct,1)+' %</b></div>'+
    '<h4>4 · Seco (en pallets)</h4>'+
-    '<div class="f"><b>Pallets</b> = Σ<sub>i</sub> ( S<sub>i</sub> ÷ P<sub>i</sub> ) &nbsp;(solo renglones con P<sub>i</sub>)<br><b>Ocupación</b> = Pallets ÷ 4,800 posiciones de rack</div>'+
-    '<div class="hoy">Hoy: '+n(s.pallets)+' pallets ÷ '+n(s.pos||4800)+' = <b>'+n(s.pct,1)+' %</b> · '+n(s.renglones)+' renglones con dato, '+n(s.sinDato)+' sin dato (no se cuentan)</div>'+
+    '<div class="f"><b>Pallets</b> = Σ<sub>i</sub> ( S<sub>i</sub> ÷ P<sub>i</sub> ) &nbsp;(solo renglones con P<sub>i</sub>)<br><b>Posiciones</b> = Σ<sub>i</sub> redondear arriba( S<sub>i</sub> ÷ P<sub>i</sub> ) &nbsp;(cada pallet empezado ocupa una posición)<br><b>Ocupación</b> = Posiciones ÷ 4,800 posiciones de rack</div>'+
+    '<div class="hoy">Hoy: '+n(s.pallets)+' pallets → '+n(s.posiciones)+' posiciones ÷ '+n(s.pos||4800)+' = <b>'+n(s.pct,1)+' %</b> · '+n(s.renglones)+' renglones con dato, '+n(s.sinDato)+' sin dato (no se cuentan)</div>'+
    '<h4>5 · Reservado y reservado con más de 7 días</h4>'+
+    '<div class="nota">Reservado 0–7 días = Reservado − Reservado &gt; 7 días. El detalle por renglón, con las fechas de asignación, está en «Ver renglones reservados».</div>'+
     '<div class="f"><b>Reservado</b> = Σ<sub>i</sub> ( R<sub>i</sub> ÷ H<sub>i</sub> o P<sub>i</sub> )<br><b>Reservado &gt; 7 días</b> = Σ<sub>i</sub> ( R7<sub>i</sub> ÷ H<sub>i</sub> o P<sub>i</sub> )</div>'+
     '<table><tr><td></td><td><b>Reservado</b></td><td><b>&gt; 7 días</b></td></tr>'+
      '<tr><td>Frío</td><td>'+n(f.reservado)+' hieleras</td><td>'+n(f.res7)+' hieleras · '+n(f.ren7)+' renglones</td></tr>'+
@@ -2970,7 +3089,7 @@ function accionPendiente(nombre,s){
 }
 
 function abrirModal(){ document.getElementById('overlay').classList.add('activo'); }
-function cerrarModal(){ document.getElementById('overlay').classList.remove('activo'); }
+function cerrarModal(){ document.getElementById('overlay').classList.remove('activo'); const m=document.querySelector('#overlay .modal'); if(m) m.classList.remove('ancho'); }
 
 document.getElementById('modalX').addEventListener('click',cerrarModal);
 document.getElementById('overlay').addEventListener('click',e=>{ if(e.target.id==='overlay') cerrarModal(); });
