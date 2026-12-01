@@ -2941,7 +2941,7 @@ function abrirRegistrarEntrega(s){
     escribirOptimista({
       id:s.id, etiqueta:'La entrega de '+s.empresa,
       cambios: queda<=0 ? { estado:'ENTREGADO', saldo_pendiente:0 } : { saldo_pendiente:queda },
-      accion:'registrarEntrega', data:{ id_solicitud:s.id, cantidad_entregada:cant, fecha_entrega:fecha, nota:nota, usuario:'Panel SÍGUELO' },
+      accion:'registrarEntrega', data:{ id_solicitud:s.id, oc:s.oc, cod_abasto:s.cod_abasto, cant_unidades:s.cant_unidades, cantidad_entregada:cant, fecha_entrega:fecha, nota:nota, usuario:'Panel SÍGUELO' },
       okTxt:r=>{
         let t=(r.message||'Entrega registrada')+' ✓';
         if(Number(r.saldo_pendiente)>0 && r.pallets_saldo!=null) t+=' Saldo: '+num(r.saldo_pendiente)+' und ≈ '+num(r.pallets_saldo)+' pallets.';
