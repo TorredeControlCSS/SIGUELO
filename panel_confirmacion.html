@@ -553,7 +553,12 @@
   .esp-barra .tope b{position:absolute;top:-15px;left:50%;transform:translateX(-50%);font:600 10px Inter;color:var(--navy);white-space:nowrap;}
   .esp-ley{list-style:none;margin:8px 0 0;padding:0;font-size:12px;}
   .esp-ley li{display:flex;align-items:center;gap:7px;padding:2px 4px;margin:0 -4px;border-radius:6px;}
-  .esp-ley li.clic{cursor:pointer;} .esp-ley li.clic:hover{background:#F6F8FA;}
+  .esp-ley li.clic{cursor:pointer;margin:4px 0 0;padding:6px 8px;border:1px solid;border-radius:8px;}
+  .esp-ley li.clic.am{background:#FDF6E6;border-color:#F0D58C;} .esp-ley li.clic.am:hover{background:#FAEBC8;}
+  .esp-ley li.clic.ro{background:#FCEDEC;border-color:#EFB3AE;} .esp-ley li.clic.ro:hover{background:#F8D9D6;}
+  .esp-ley li.clic:focus-visible{outline:2px solid var(--navy);outline-offset:1px;}
+  .esp-ley .ir{flex:none;font:700 11.5px Inter,sans-serif;color:var(--navy);background:#fff;border:1px solid #C9D6E6;border-radius:999px;padding:2px 8px;margin-left:6px;white-space:nowrap;}
+  .esp-hint{font-size:11px;color:var(--tinta2);margin:6px 0 0;display:flex;align-items:center;gap:5px;}
   .esp-ley i{width:10px;height:10px;border-radius:3px;flex:none;}
   .esp-ley .v{margin-left:auto;font-weight:700;font-variant-numeric:tabular-nums;white-space:nowrap;}
   .esp-ley .v small{font-weight:500;color:var(--tinta2);}
@@ -2248,9 +2253,10 @@ function dvbAmbHtml_(a,x,pri){
       (tot*k>cap?'<span class="tope" style="left:'+(cap/escala*100).toFixed(2)+'%"><b>'+num(cap)+' posiciones</b></span>':'')+'</div>'+
     '<ul class="esp-ley">'+
       '<li><i style="background:#3B7DD8"></i>Inventario libre<span class="v">'+num(libre)+' <small>'+u+'</small></span></li>'+
-      '<li class="clic" onclick="abrirReservados(\''+a+'\',\'r07\')" title="Ver renglones"><i style="background:#E0A526"></i>Reservado 0–7 días<span class="v">'+num(r07)+' <small>'+u+'</small></span></li>'+
-      '<li class="clic" onclick="abrirReservados(\''+a+'\',\'r7\')" title="Ver renglones"><i style="background:#C8372D"></i><span>Reservado &gt; 7 días · '+num(x.ren7)+' renglones'+(viejo?'<span class="sub">la más vieja desde '+esc(viejo.desde)+' ('+viejo.max+' días)</span>':'')+'</span><span class="v">'+num(r7)+' <small>'+u+'</small></span></li>'+
+      '<li class="clic am" role="button" tabindex="0" onclick="abrirReservados(\''+a+'\',\'r07\')" onkeydown="if(event.key===\'Enter\'||event.key===\' \'){event.preventDefault();this.click();}" title="Ver qué renglones están reservados hace 7 días o menos"><i style="background:#E0A526"></i>Reservado 0–7 días<span class="v">'+num(r07)+' <small>'+u+'</small></span><span class="ir">Ver ›</span></li>'+
+      '<li class="clic ro" role="button" tabindex="0" onclick="abrirReservados(\''+a+'\',\'r7\')" onkeydown="if(event.key===\'Enter\'||event.key===\' \'){event.preventDefault();this.click();}" title="Ver qué renglones llevan más de 7 días reservados y desde qué fecha"><i style="background:#C8372D"></i><span>Reservado &gt; 7 días<span class="sub">'+num(x.ren7)+' renglones'+(viejo?' · la más vieja desde '+esc(viejo.desde)+' ('+viejo.max+' d)':'')+'</span></span><span class="v">'+num(r7)+' <small>'+u+'</small></span><span class="ir">Ver ›</span></li>'+
     '</ul>'+
+    (pri?'<div class="esp-hint">👆 Toque «Ver» para saber qué renglones están reservados, a qué unidad ejecutora y desde qué fecha.</div>':'')+
     (fr?'':'<div style="font-size:11px;color:var(--tinta2);margin-top:4px;">'+num(x.renglones)+' renglones con dato de pallet; '+num(x.sinDato)+' sin dato no se cuentan.'+(tot*k>cap?' Supera las posiciones de rack: hay mercancía en piso o empaques del maestro por revisar.':'')+'</div>')+
   '</div>';
 }
