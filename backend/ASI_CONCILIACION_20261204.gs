@@ -78,7 +78,7 @@ function asiConstruir_() {
   v.forEach(function (r, i) {
     var est = String(r[col('ESTADO')] || '').trim().toUpperCase(), id = String(r[col('ID_SOLICITUD')] || '').trim();
     var oc = tevOcSap_(r[col('OC')]), cod = normalizarCodigo_(r[col('COD_ABASTO')]), fc = tevFecha_(r[col('FECHA_CONFIRMADA')], tz);
-    if (!id || !oc || !cod || !fc || fc < lim) return;
+    if (!id || !oc || !cod || !fc || fc < lim || /^(\d)\1+$/.test(cod)) return;   // 111111111 y similares: código comodín, no se concilia
     var q = tevNum_(r[col('CANT_SOLICITADA')]) || tevNum_(r[col('CANT_UNIDADES')]) || 0, entg = tevNum_(r[col('CANT_ENTREGADA')]) || 0;
     var c = { fila: i + 2, id: id, oc: oc, ocTxt: String(r[col('OC')] || ''), cod: cod, fc: fc, q: q, entg: entg, est: est };
     if (entg > 0) c.tipo = 'REGISTRADA';
@@ -92,7 +92,8 @@ function asiConstruir_() {
     var cs = G[k], ev = EV[k]; if (!cs.some(function (c) { return c.tipo === 'PEND'; })) return;
     if (!ev || (!ev.E.length && !ev.K.length)) { sinEv += cs.filter(function (c) { return c.tipo === 'PEND'; }).length; return; }
     var L = ev.E.length ? ev.E : ev.K;                               // las Entradas mandan; el Kardex solo si no hay Entradas de esa OC + renglón
-    var libre = function (c, tol) { return L.filter(function (e) { return !e.u && asiEnVentana_(e.f, c.fc) && (!tol || asiCerca_(e.q, tol)) && (c.tipo !== 'PEND' || !rechazada(c, e)); }); };
+    var entera = function (e) { return Math.abs(e.q - Math.round(e.q)) < 0.001; };   // con decimales = otra unidad de medida: nunca es alta certeza
+    var libre = function (c, tol) { return L.filter(function (e) { return !e.u && asiEnVentana_(e.f, c.fc) && (!tol || (asiCerca_(e.q, tol) && (c.tipo !== 'PEND' || entera(e)))) && (c.tipo !== 'PEND' || !rechazada(c, e)); }); };
     var mejor = function (arr, fc) { return arr.sort(function (a, b) { return Math.abs(asiDias_(a.f, fc)) - Math.abs(asiDias_(b.f, fc)); })[0]; };
     cs.sort(function (a, b) { return a.fc < b.fc ? -1 : 1; });
     cs.filter(function (c) { return c.tipo === 'REGISTRADA'; }).forEach(function (c) { var e = mejor(libre(c, c.entg), c.fc); if (e) e.u = true; });
@@ -102,7 +103,7 @@ function asiConstruir_() {
       if (e) { e.u = true; pend.splice(pend.indexOf(c), 1); alta.push({ c: c, e: e, q: e.q }); }
     });
     L.forEach(function (e) {                                         // 2–4 citas que suman una sola entrada
-      if (e.u || pend.length < 2) return;
+      if (e.u || pend.length < 2 || Math.abs(e.q - Math.round(e.q)) >= 0.001) return;
       var dentro = pend.filter(function (c) { return asiEnVentana_(e.f, c.fc) && !rechazada(c, e); }), hit = null;
       var prueba = function (ini, sel, n) {
         if (hit) return; if (sel.length === n) { var s = 0; sel.forEach(function (c) { s += c.q; }); if (asiCerca_(s, e.q)) hit = sel.slice(); return; }
@@ -229,11 +230,12 @@ function asiCambios_(R) {
     var usr = String(v[i][9] || ''); if (usr.indexOf(ASI.POR) !== 0 || String(v[i][7]).toUpperCase() === 'ANULADA') continue;
     var idEnt = String(v[i][0]), id = String(v[i][1]), oc = tevOcSap_(v[i][2]), cod = normalizarCodigo_(v[i][3]), f = tevFecha_(v[i][4], tz), q = tevNum_(v[i][5]) || 0;
     var src = usr.indexOf('Kardex') >= 0 ? 'Kardex SAP-SAFIRO' : 'Entradas de recepción', grupo = /entrada única para (\d+)/.exec(String(v[i][8] || ''));
-    auto.push({ id: id, idEnt: idEnt, src: src, f: f, q: q, ts: String(v[i][10] || '').slice(0, 16), nota: String(v[i][8] || '') });
+    var tsv = v[i][10]; tsv = (Object.prototype.toString.call(tsv) === '[object Date]') ? Utilities.formatDate(tsv, SpreadsheetApp.getActiveSpreadsheet().getSpreadsheetTimeZone(), 'yyyy-MM-dd HH:mm') : String(tsv || '').slice(0, 16);
+    auto.push({ id: id, idEnt: idEnt, src: src, f: f, q: q, ts: tsv, nota: String(v[i][8] || '') });
     if (grupo) continue;                                              // en un grupo la entrada se reparte: no se compara 1 a 1
-    var ev = R.EV[oc + '|' + cod], L = ev ? (src.indexOf('Kardex') === 0 ? ev.K : ev.E) : [], hoy = 0, hay = false;
-    L.forEach(function (e) { if (e.f === f) { hoy += e.q; hay = true; } });
-    if (hay && asiCerca_(hoy, q)) continue;
+    var ev = R.EV[oc + '|' + cod], L = ev ? (src.indexOf('Kardex') === 0 ? ev.K : ev.E) : [], del = L.filter(function (e) { return e.f === f; });
+    if (del.some(function (e) { return asiCerca_(e.q, q); })) continue;                  // sigue la misma entrada (otras del mismo día son de otras citas)
+    var hay = del.length > 0, hoy = hay ? del.sort(function (a, b) { return Math.abs(a.q - q) - Math.abs(b.q - q); })[0].q : 0;
     if (R.RCH.mant[idEnt + '|' + Math.round(hoy)]) continue;          // Recepción ya dijo «Mantener» a este cambio
     cambios.push({ id: id, idEnt: idEnt, src: src, f: f, registrado: q, ahora: hay ? hoy : null });
   }
