@@ -602,7 +602,7 @@
   .cita.sem-verde{border-left-color:#2E8B6A!important;}
   .cita.sem:nth-of-type(even):not(.sem-rojo){background:#FAFBFC;}
   .cita.sem .c-main::before,.cita.sem .c-fec::before,.cita.sem .c-senal::before{display:block;font-size:10px;font-weight:700;letter-spacing:.5px;color:#6b7886;margin-bottom:2px;flex-basis:100%;}
-  .cita.sem .c-main::before{content:'QUÉ';} .cita.sem .c-fec::before{content:'CUÁNDO';} .cita.sem .c-senal::before{content:'RENGLÓN';}
+  .cita.sem .c-main::before{content:'PROVEEDOR Y PRODUCTO';} .cita.sem .c-fec::before{content:'CUÁNDO';} .cita.sem .c-senal::before{content:'RENGLÓN';}
   .sem-hora{font:800 16px var(--mono);color:var(--tinta);margin-bottom:2px;}
   .sem-chip{display:inline-block;margin-top:4px;border-radius:999px;padding:2px 9px;font-size:11.5px;font-weight:700;white-space:nowrap;}
   .sem-rojo .sem-chip{background:#FCEBEB;color:#A12B2B;} .sem-ambar .sem-chip{background:#FAEEDA;color:#854F0B;}
@@ -615,6 +615,25 @@
   .g-gris{background:#F1F4F7;} .g-gris .g-pt{background:#9AA8B8;}
   .g-verde{background:#E9F7F1;} .g-verde .g-pt{background:#2E8B6A;}
   .sem-k{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;padding:12px 16px;border-bottom:1px solid var(--linea2);}
+  .sem-k.k4{grid-template-columns:repeat(4,minmax(0,1fr));}
+  .sem-k button.on{outline:2px solid var(--navy);outline-offset:-2px;}
+  @media (max-width:900px){ .sem-k.k4{grid-template-columns:repeat(2,minmax(0,1fr));} }
+  /* 04-dic · conciliación automática de «Asistió» */
+  .asi-banda{display:flex;gap:12px;align-items:center;flex-wrap:wrap;background:#E1F5EE;border:1px solid #B5E3D2;border-radius:12px;padding:10px 14px;margin:12px 16px 0;font-size:13px;line-height:1.45;color:#0b4d3b;}
+  .asi-banda .ico{width:30px;height:30px;border-radius:50%;background:#1D9E75;color:#fff;display:grid;place-items:center;flex:none;font-weight:800;}
+  .asi-banda .t{flex:1 1 380px;} .asi-banda .t b{font-size:13.5px;}
+  .asi-banda .t .cam{color:#8a1f17;font-weight:700;}
+  .asi-ev{grid-column:1/-1;border-radius:10px;padding:9px 12px;display:flex;gap:10px;align-items:center;flex-wrap:wrap;font-size:13px;line-height:1.45;margin:2px 0;}
+  .asi-ev.am{background:#FDF6E6;border:1px solid #F0D58C;} .asi-ev.ro{background:#FCEDEC;border:1px solid #EFB3AE;} .asi-ev.ve{background:#E9F7F1;border:1px solid #B5E3D2;} .asi-ev.gr{background:#F2F4F7;border:1px solid var(--linea2);}
+  .asi-ev .t{flex:1 1 420px;min-width:0;}
+  .asi-ev .f{display:block;font:700 10.5px Inter,sans-serif;letter-spacing:.04em;text-transform:uppercase;margin-bottom:1px;}
+  .asi-ev .cmp{display:flex;gap:14px;flex-wrap:wrap;font-size:12.5px;margin-top:3px;} .asi-ev .cmp em{font-style:normal;color:var(--tinta2);}
+  .asi-ev b.n{font-family:var(--mono);}
+  .asi-ev .btn{white-space:nowrap;}
+  .btn.asi-ok{background:#1D9E75;border-color:#1D9E75;color:#fff;}
+  .asi-op{display:flex;align-items:center;gap:8px;font-size:13.5px;padding:8px 10px;border:1px solid var(--linea2);border-radius:8px;margin-bottom:6px;cursor:pointer;}
+  .asi-tab{width:100%;border-collapse:collapse;font-size:12.5px;} .asi-tab th{text-align:left;font-size:10.5px;text-transform:uppercase;color:var(--tinta2);padding:6px;border-bottom:1px solid var(--linea);position:sticky;top:0;background:#fff;}
+  .asi-tab td{padding:6px;border-bottom:1px solid var(--linea2);vertical-align:top;} .asi-tab .n{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap;}
   .sem-k button{border:0;border-radius:12px;padding:9px 13px;text-align:left;font:inherit;cursor:pointer;}
   .sem-k small{display:block;font-size:11px;font-weight:700;} .sem-k b{font:800 24px var(--mono);}
   /* Jerarquía de botones: la acción principal destaca; el resto, discretos; deshacer, aparte */
@@ -1568,7 +1587,7 @@ function getFiltradas(){
 function render(){
   actualizarBotonLimpiar();
   const cont=document.getElementById('tabLista');
-  const lista=getFiltradas();
+  let lista=getFiltradas();
   // Aviso en modo historico: que se esta viendo y como buscar mas atras.
   let bannerHist='';
   if(verHistorico && HIST_INFO){
@@ -1591,13 +1610,15 @@ function render(){
   const vEst=String((document.getElementById('filtroEstadoSel')||{}).value||'').toUpperCase();
   const semModo=verHistorico?'':((filtroEstado==='AGENDADA'||vEst==='AGENDADA')?'ag':((filtroEstado==='ASISTIO'||vEst==='ASISTIO')?'as':''));
   let grupoPrevio=null, semK='';
+  if(semModo==='as' && ASI.solo){ const l2=lista.filter(s=>!!asiSug_(s)); if(l2.length) lista=l2; else ASI.solo=false; }
   if(semModo){
     const hoyIso=fechaISOloc_(new Date());
     lista.forEach(s=>{ s._sem=semCita_(s,semModo,hoyIso); });
     lista.sort((a,b)=>(a._sem.orden-b._sem.orden)||String(a._sem.clave).localeCompare(String(b._sem.clave))||(Number(b.ipr||0)-Number(a.ipr||0)));
     if(semModo==='as'){
       const k=n=>lista.filter(s=>s._sem.nivel===n).length;
-      semK='<div class="sem-k"><button type="button" style="background:#FCEBEB;color:#791F1F;" onclick="document.querySelector(\'.g-rojo\')&&document.querySelector(\'.g-rojo\').scrollIntoView({block:\'start\',behavior:\'smooth\'})"><small>MÁS DE 3 DÍAS SIN REGISTRAR</small><b>'+k('rojo')+'</b></button><button type="button" style="background:#FAEEDA;color:#854F0B;" onclick="document.querySelector(\'.g-ambar\')&&document.querySelector(\'.g-ambar\').scrollIntoView({block:\'start\',behavior:\'smooth\'})"><small>2 A 3 DÍAS</small><b>'+k('ambar')+'</b></button><button type="button" style="background:#E1F5EE;color:#0F6E56;" onclick="document.querySelector(\'.g-verde\')&&document.querySelector(\'.g-verde\').scrollIntoView({block:\'start\',behavior:\'smooth\'})"><small>HOY O AYER</small><b>'+k('verde')+'</b></button></div>';
+      semK='<div class="sem-k"><button type="button" style="background:#FCEBEB;color:#791F1F;" onclick="document.querySelector(\'.g-rojo\')&&document.querySelector(\'.g-rojo\').scrollIntoView({block:\'start\',behavior:\'smooth\'})"><small>MÁS DE 3 DÍAS SIN REGISTRAR</small><b>'+k('rojo')+'</b></button><button type="button" style="background:#FAEEDA;color:#854F0B;" onclick="document.querySelector(\'.g-ambar\')&&document.querySelector(\'.g-ambar\').scrollIntoView({block:\'start\',behavior:\'smooth\'})"><small>2 A 3 DÍAS</small><b>'+k('ambar')+'</b></button><button type="button" style="background:#E1F5EE;color:#0F6E56;" onclick="document.querySelector(\'.g-verde\')&&document.querySelector(\'.g-verde\').scrollIntoView({block:\'start\',behavior:\'smooth\'})"><small>HOY O AYER</small><b>'+k('verde')+'</b></button>'+(ASI.j?'<button type="button" class="'+(ASI.solo?'on':'')+'" style="background:#E6EFF9;color:#0C447C;" onclick="ASI.solo=!ASI.solo;render();" title="Citas con una entrada encontrada que falta confirmar"><small>ENTRADA ENCONTRADA · POR CONFIRMAR</small><b>'+lista.filter(s=>!!asiSug_(s)).length+'</b></button>':'')+'</div>';
+      if(ASI.j) semK=asiBandaHtml_()+semK.replace('<div class="sem-k">','<div class="sem-k k4">');
     }
   }
   cont.innerHTML=bannerHist+cab+semK+lista.map((s,idx)=>{
@@ -1820,6 +1841,7 @@ function render(){
       <div class="c-qty"><b>${num(s.cant_unidades)}</b> u<small>${num(s.cant_bultos)} bultos · ${num(s.cant_pallets)} pallets</small></div>
       <div class="c-fec">${semModo?'<div class="sem-hora">'+(fAge?fmtDM_(fAge):'')+(s.hora_confirmada?' · '+esc(String(s.hora_confirmada).slice(0,5)):'')+'</div><span class="sem-chip">'+esc(s._sem.chip)+'</span><br>':''}<span class="c-lbl">Pedida para</span> <b>${fSol?fmtDM_(fSol):'—'}</b><small>${fAge?('agendada '+fmtDM_(fAge)+(s.hora_confirmada?' · '+esc(String(s.hora_confirmada).slice(0,5)):'')):'sin agendar'}${s.marca_temporal?' · pidió '+fmtDM_(String(s.marca_temporal).slice(0,10)):''}</small>${vencHtml}</div>
       ${senalHtml}
+      ${estadoU.trim()==='ASISTIO'?asiEvHtml_(s,idx):''}
       <div class="acciones">${accionesCompactas_(acciones)}</div>
     </div>`;
   }).join('');
@@ -1833,6 +1855,8 @@ function render(){
   cont.querySelectorAll('[data-dif]').forEach(b=>b.addEventListener('click',()=>abrirDiferir(lista[+b.dataset.dif])));
   cont.querySelectorAll('[data-repro]').forEach(b=>b.addEventListener('click',()=>abrirReprogramar(lista[+b.dataset.repro])));
   cont.querySelectorAll('[data-ent]').forEach(b=>b.addEventListener('click',()=>abrirRegistrarEntrega(lista[+b.dataset.ent])));
+  cont.querySelectorAll('[data-asisi]').forEach(b=>b.addEventListener('click',()=>asiRegistrar_(lista[+b.dataset.asisi])));
+  cont.querySelectorAll('[data-asino]').forEach(b=>b.addEventListener('click',()=>asiNoCorresponde_(lista[+b.dataset.asino])));
   cont.querySelectorAll('[data-parcial]').forEach(b=>b.addEventListener('click',()=>abrirRecibirParcial(lista[+b.dataset.parcial])));
   cont.querySelectorAll('[data-nota]').forEach(b=>b.addEventListener('click',()=>{
     const s=lista[+b.dataset.nota];
@@ -2172,6 +2196,103 @@ function chipsCita_(s, estadoU, avanzada){
 const DVB={j:null, hist:null};
 function dvbHistCargar_(){ if(DVB.hist) return Promise.resolve(DVB.hist); return fetch('./diferidos.json?v='+Math.floor(Date.now()/600000),{cache:'no-store'}).then(r=>r.ok?r.json():null).then(j=>{ if(j&&j.rows){ const c=j.columnas; DVB.hist={meta:j._meta, filas:j.rows.map(r=>{const o={}; c.forEach((k,i)=>o[k]=r[i]); return o;})}; } return DVB.hist; }).catch(()=>null); }
 function dvbSinLlave2_(){ const con=new Set(dvbProps_().map(p=>String(p.id))); return SOLICITUDES.filter(s=>String(s.estado||'').toUpperCase().trim()==='DIFERIDA' && !con.has(String(s.id))); }
+/* ═══ 04-dic-2026 · Conciliación automática de «Asistió» ═══════════════════════════════════════════
+   asistio_conciliacion.json (SIGUELO · TRANSITOS_EVIDENCIA, cada hora): auto (registradas solas),
+   media (entrada encontrada, por confirmar), cambios (la entrada de una registrada sola cambió). */
+const ASI={j:null, solo:false, desc:{}};
+function asiCargar_(){
+  return fetch('./asistio_conciliacion.json?v='+Math.floor(Date.now()/60000),{cache:'no-store'}).then(r=>r.ok?r.json():null).then(j=>{
+    if(!j) return; ASI.j=j;
+    if(TAB_ACTIVA==='lista') render();
+  }).catch(()=>{});
+}
+function asiSug_(s){
+  if(!ASI.j || String(s.estado||'').toUpperCase().trim()!=='ASISTIO') return null;
+  const m=(ASI.j.media||[]).find(x=>String(x.id)===String(s.id));
+  if(!m || ASI.desc[s.id+'|'+m.f+'|'+Math.round(m.q)]) return null;
+  return m;
+}
+function asiSaldo_(s){ return (s.saldo_pendiente!=null && Number(s.saldo_pendiente)>0) ? Number(s.saldo_pendiente) : Number(s.cant_unidades||0); }
+function asiEvHtml_(s, idx){
+  const m=asiSug_(s); if(!m) return '';
+  const saldo=asiSaldo_(s), q=Number(m.q), dif=q-saldo, pct=saldo?Math.round(dif/saldo*100):0;
+  const unidad=(saldo>0 && (q>10*saldo || q*10<saldo));
+  const fe=fmtDM_(String(m.f))+'/'+String(m.f).slice(0,4);
+  if(unidad) return '<div class="asi-ev ro"><div class="t"><span class="f" style="color:#8a1f17;">Entrada encontrada · revise la unidad</span>El '+fe+' entraron <b class="n">'+num(q)+' u</b> de esta OC y este renglón ('+esc(m.src)+'): '+(q>saldo?num(Math.round(q/saldo))+' veces lo citado':'mucho menos que lo citado')+'. Probablemente la cita y la entrada usan unidades distintas.'+
+    '<div class="cmp"><span><em>Citado</em> '+num(saldo)+' u</span><span><em>Entrada</em> '+num(q)+' u</span></div></div>'+
+    '<button type="button" class="btn" data-asino="'+idx+'">No corresponde</button><button type="button" class="btn primary" data-ent="'+idx+'">Revisar y registrar</button></div>';
+  const reg=Math.min(q,saldo), resto=saldo-reg;
+  return '<div class="asi-ev am"><div class="t"><span class="f" style="color:#7a4b00;">Entrada encontrada · '+esc(m.src)+'</span>El '+fe+' entraron <b class="n">'+num(q)+' u</b> de esta OC y este renglón.'+
+    '<div class="cmp"><span><em>Citado</em> '+num(saldo)+' u</span><span><em>Entrada</em> '+num(q)+' u</span><span><em>Diferencia</em> '+(dif>0?'+':'')+num(dif)+' u ('+(pct>0?'+':'')+pct+' %)</span>'+
+    (resto>0?'<span><em>Saldo que quedaría</em> '+num(resto)+' u</span>':'')+(dif>0?'<span><em>Excedente</em> '+num(dif)+' u: se anota para la Torre de Control</span>':'')+'</div></div>'+
+    '<button type="button" class="btn" data-asino="'+idx+'">No corresponde</button><button type="button" class="btn asi-ok" data-asisi="'+idx+'">Registrar '+num(reg)+' u</button></div>';
+}
+function asiRegistrar_(s){
+  const m=asiSug_(s); if(!m) return;
+  const saldo=asiSaldo_(s), q=Number(m.q), cant=Math.min(q,saldo), queda=saldo-cant;
+  const nota='Sugerencia de conciliación · '+m.src+' '+fmtDM_(String(m.f))+'/'+String(m.f).slice(0,4)+' · '+num(q)+' u'+(q>saldo?' · excedente '+num(q-saldo)+' u sobre lo citado (revisar)':'');
+  escribirOptimista({
+    id:s.id, etiqueta:'La entrega de '+s.empresa,
+    cambios: queda<=0 ? { estado:'ENTREGADO', saldo_pendiente:0 } : { saldo_pendiente:queda },
+    accion:'registrarEntrega', data:{ id_solicitud:s.id, oc:s.oc, cod_abasto:s.cod_abasto, cant_unidades:s.cant_unidades, cantidad_entregada:cant, fecha_entrega:String(m.f), nota:nota, usuario:'Panel SÍGUELO · sugerencia' },
+    okTxt:r=>'Entrega de '+num(cant)+' u registrada'+(Number(r.saldo_pendiente)>0?' · saldo '+num(r.saldo_pendiente)+' u: la cita sigue abierta':'')+' ✓',
+    alOk:()=>refrescoSilencioso()
+  });
+}
+function asiNoCorresponde_(s){
+  const m=asiSug_(s); if(!m) return;
+  const ops=['Es de otra cita u otra entrega de la misma OC','La cantidad o la unidad no cuadra; la registro a mano','La entrada es de otro proveedor u otro CEDIS','Otro motivo'];
+  document.getElementById('modalTitulo').textContent='No corresponde · ¿por qué?';
+  document.getElementById('modalBody').innerHTML='<div style="font-size:13px;color:var(--tinta2);margin-bottom:10px;">Se descarta la entrada del '+fmtDM_(String(m.f))+' ('+num(m.q)+' u, '+esc(m.src)+') para la cita de '+esc(s.empresa)+'.</div>'+
+    ops.map((o,i)=>'<label class="asi-op"><input type="radio" name="asiM" value="'+i+'"'+(i?'':' checked')+'> '+esc(o)+(i===3?' <input type="text" id="asiOtro" placeholder="opcional" style="margin-left:6px;flex:1;border:1px solid var(--linea);border-radius:6px;padding:4px 8px;">':'')+'</label>').join('')+
+    '<div style="font-size:12px;color:var(--tinta2);margin:8px 0 0;">La cita sigue en «Asistió». Esa entrada no se vuelve a sugerir ni a registrar en esta cita; queda en la bitácora y la Torre de Control puede volver a sugerirla.</div>'+
+    '<div style="display:flex;justify-content:flex-end;gap:8px;margin-top:12px;"><button class="btn" id="asiCanc">Cancelar</button><button class="btn primary" id="asiGuardar">Guardar</button></div>';
+  abrirModal();
+  document.getElementById('asiCanc').addEventListener('click',cerrarModal);
+  document.getElementById('asiGuardar').addEventListener('click',()=>{
+    const i=+((document.querySelector('input[name=asiM]:checked')||{}).value||0), otro=((document.getElementById('asiOtro')||{}).value||'').trim();
+    const motivo=ops[i]+(i===3&&otro?': '+otro:''), k=s.id+'|'+m.f+'|'+Math.round(m.q);
+    ASI.desc[k]=1; cerrarModal(); render();
+    SYNC.pend++; syncPintar_();
+    postGAS('asiRechazar',{id:s.id, cod:s.cod_abasto, f:m.f, q:m.q, src:m.src, motivo:motivo, usuario:'Panel SÍGUELO'}).then(r=>{
+      SYNC.pend--; syncPintar_();
+      if(!r||!r.success) throw new Error((r&&r.error)||'SIGUELO no confirmó');
+      toast('Guardado: esa entrada no se volverá a sugerir en esta cita ✓','ok');
+    }).catch(e=>{ SYNC.pend--; SYNC.fallos++; syncPintar_(); delete ASI.desc[k]; render();
+      toast('No se guardó el «No corresponde» ('+(e.message||'sin conexión')+'). La sugerencia volvió.','bad',{fijo:true,alCerrar:()=>{ SYNC.fallos=Math.max(0,SYNC.fallos-1); syncPintar_(); }}); });
+  });
+}
+function asiBandaHtml_(){
+  const j=ASI.j; if(!j) return '';
+  const a=(j.auto||[]), c=(j.cambios||[]); if(!a.length && !c.length) return '';
+  const porF={}; a.forEach(x=>{ porF[x.src]=(porF[x.src]||0)+1; });
+  const g=String((j._meta||{}).generado||'');
+  return '<div class="asi-banda"><div class="ico">✓</div><div class="t"><b>'+num(a.length)+' citas se registraron solas</b> con la entrada comprobada ('+Object.keys(porF).map(k=>num(porF[k])+' en '+esc(k)).join(' y ')+': misma OC, mismo renglón, fecha cercana y la misma cantidad). Última conciliación: '+esc(g.slice(8,10)+'/'+g.slice(5,7)+' '+g.slice(11,16))+'; se repite cada hora.'+
+    (c.length?' <span class="cam">'+c.length+' con la entrada cambiada: revisar.</span>':'')+'</div><button type="button" class="btn" onclick="asiVerCuales_()">Ver cuáles</button></div>';
+}
+function asiVerCuales_(){
+  const j=ASI.j||{}, a=(j.auto||[]).slice().reverse(), c=(j.cambios||[]);
+  const des=id=>{ const s=SOLICITUDES.find(x=>String(x.id)===String(id)); return s?esc(s.empresa)+' · <span style="font-family:var(--mono);">'+esc(s.cod_abasto)+'</span>':'<span style="font-family:var(--mono);">'+esc(id)+'</span>'; };
+  document.getElementById('modalTitulo').textContent='Registradas solas por la conciliación automática';
+  document.querySelector('#overlay .modal').classList.add('ancho');
+  document.getElementById('modalBody').innerHTML=
+    (c.length?'<div style="font-weight:700;color:#8a1f17;margin-bottom:6px;">La entrada cambió · '+c.length+'</div>'+c.map((x,i)=>'<div class="asi-ev ro" style="margin-bottom:8px;"><div class="t"><span class="f" style="color:#8a1f17;">'+esc(x.src)+' · '+fmtDM_(String(x.f))+'</span>'+des(x.id)+' · se registró <b class="n">'+num(x.registrado)+' u</b>; '+(x.ahora==null?'esa entrada ya no está.':'la entrada dice ahora <b class="n">'+num(x.ahora)+' u</b>.')+' Lo registrado no se cambió.</div>'+
+      (x.ahora==null?'':'<button class="btn" data-asimant="'+i+'">Mantener '+num(x.registrado)+'</button><button class="btn primary" data-asiaj="'+i+'">Ajustar a '+num(x.ahora)+'</button>')+'<button class="btn" data-asides2="'+i+'">Deshacer</button></div>').join(''):'')+
+    '<div style="font-size:12.5px;color:var(--tinta2);margin:4px 0 8px;">'+num(a.length)+' entregas registradas con la cantidad de la evidencia, firmadas «Torre de Control · automático». «Deshacer» anula la entrega y devuelve la cita a «Asistió».</div>'+
+    '<div style="overflow:auto;max-height:52vh;"><table class="asi-tab"><thead><tr><th>Cita</th><th>Fuente</th><th>Fecha de la entrada</th><th class="n">Registrado</th><th>Registrada</th><th></th></tr></thead><tbody>'+
+    a.map((x,i)=>'<tr><td>'+des(x.id)+'</td><td>'+esc(x.src)+'</td><td>'+fmtDM_(String(x.f))+'/'+String(x.f).slice(0,4)+'</td><td class="n">'+num(x.q)+' u</td><td>'+esc(String(x.ts||'').slice(0,16))+'</td><td><button class="btn" data-asides="'+i+'">Deshacer</button></td></tr>').join('')+
+    '</tbody></table></div><div style="display:flex;justify-content:flex-end;margin-top:12px;"><button class="btn primary" id="asiCerrar">Cerrar</button></div>';
+  abrirModal();
+  const mb=document.getElementById('modalBody');
+  document.getElementById('asiCerrar').addEventListener('click',cerrarModal);
+  const accion=(acc,data,txt)=>{ SYNC.pend++; syncPintar_(); postGAS(acc,data).then(r=>{ SYNC.pend--; syncPintar_(); if(!r||!r.success) throw new Error((r&&r.error)||'SIGUELO no confirmó'); toast(txt+' ✓','ok'); refrescoSilencioso(); setTimeout(asiCargar_,4000); })
+    .catch(e=>{ SYNC.pend--; SYNC.fallos++; syncPintar_(); toast('No se guardó ('+(e.message||'sin conexión')+').','bad',{fijo:true,alCerrar:()=>{ SYNC.fallos=Math.max(0,SYNC.fallos-1); syncPintar_(); }}); }); };
+  const quitar=(b,txt)=>{ const t=b.closest('tr,.asi-ev'); if(t){ t.style.opacity='.45'; t.querySelectorAll('button').forEach(x=>x.disabled=true); } };
+  mb.querySelectorAll('[data-asides]').forEach(b=>b.addEventListener('click',()=>{ const x=a[+b.dataset.asides]; quitar(b); accion('asiDeshacer',{id:x.id,idEnt:x.idEnt,usuario:'Panel SÍGUELO'},'Entrega anulada; la cita volvió a «Asistió»'); }));
+  mb.querySelectorAll('[data-asides2]').forEach(b=>b.addEventListener('click',()=>{ const x=c[+b.dataset.asides2]; quitar(b); accion('asiDeshacer',{id:x.id,idEnt:x.idEnt,usuario:'Panel SÍGUELO'},'Entrega anulada; la cita volvió a «Asistió»'); }));
+  mb.querySelectorAll('[data-asiaj]').forEach(b=>b.addEventListener('click',()=>{ const x=c[+b.dataset.asiaj]; quitar(b); accion('asiAjustar',{id:x.id,idEnt:x.idEnt,nueva:x.ahora,usuario:'Panel SÍGUELO'},'Entrega ajustada a '+num(x.ahora)+' u'); }));
+  mb.querySelectorAll('[data-asimant]').forEach(b=>b.addEventListener('click',()=>{ const x=c[+b.dataset.asimant]; quitar(b); accion('asiMantener',{id:x.id,idEnt:x.idEnt,ahora:x.ahora,usuario:'Panel SÍGUELO'},'Se mantiene lo registrado'); }));
+}
 function dvbCargar_(){
   return fetch('./diferidos_vobo.json?v='+Math.floor(Date.now()/60000),{cache:'no-store'}).then(r=>r.ok?r.json():null).then(j=>{
     if(!j) return;
@@ -2442,7 +2563,7 @@ function verificarVersion_(){
   }).catch(()=>{});
 }
 setInterval(verificarVersion_, 90000);
-setInterval(()=>{ if(!document.hidden) dvbCargar_(); }, 300000);
+setInterval(()=>{ if(!document.hidden){ dvbCargar_(); asiCargar_(); } }, 300000);
 document.addEventListener('visibilitychange',()=>{ if(!document.hidden) verificarVersion_(); });
 
 // 27-nov-2026 · Diferidos con dos llaves (modo prueba): el análisis de espacio y el correo de
@@ -4971,7 +5092,7 @@ function admBitPintar_(){ const b=document.getElementById('admBit'); if(b) b.inn
 
 function arrancarPanel_(){
   document.querySelectorAll('.kpi-click').forEach(c=>c.classList.toggle('activo', c.dataset.filtro===filtroEstado));
-  cargar(); dvbCargar_(); setTimeout(verificarVersion_, 4000);
+  cargar(); dvbCargar_(); asiCargar_(); setTimeout(verificarVersion_, 4000);
   fetch('./videos/panel_confirmacion.json',{cache:'no-store'}).then(r=>r.ok?r.json():null).then(v=>{ if(v&&v.url){ const b=document.getElementById('btnVideo'); b.href=v.url; b.hidden=false; } }).catch(()=>{});
 }
 
