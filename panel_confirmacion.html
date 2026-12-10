@@ -477,6 +477,8 @@
   .est-analisis{background:var(--ambar-bg);color:var(--ambar);} .est-diferida{background:var(--ambar-bg);color:var(--ambar);}
   .est-no{background:var(--rojo-bg);color:var(--rojo);} .est-repro{background:#ece9f7;color:#5a4ba8;}
   .c-qty,.c-fec{font-size:12.5px;white-space:nowrap;}
+  .c-fec b.c-age,.cita.sem-ag .sem-hora{display:inline-block;font:800 15px var(--mono);color:#0b4d3b;background:#DDF3EA;border:1px solid #9FD9C2;border-radius:7px;padding:1px 8px;}
+  .cita.sem-ag .sem-hora{display:table;margin-bottom:4px;}
   .c-qty{text-align:right;font-family:var(--mono);}
   .c-qty b{font-size:13px;}
   .c-qty small,.c-fec small{display:block;font-family:Inter,sans-serif;font-size:11.5px;color:var(--tinta2);white-space:normal;}
@@ -1828,7 +1830,7 @@ function render(){
       const nG=lista.filter(x=>x._sem.gk===s._sem.gk).length;
       cabG='<div class="g-cab g-'+s._sem.nivel+'"><span class="g-pt"></span><b>'+esc(s._sem.grupo)+'</b><span>'+nG+' cita'+(nG===1?'':'s')+'</span></div>';
     }
-    const semCls=semModo?(' sem sem-'+s._sem.nivel):'';
+    const semCls=semModo?(' sem sem-'+s._sem.nivel+(semModo==='ag'&&fAge?' sem-ag':'')):'';
     const estCls={AGENDADA:'agendada',ASISTIO:'asistio','EN ANALISIS':'analisis',DIFERIDA:'diferida',NO_ASISTIO:'no',CANCELADA:'no',REPROGRAMADA:'repro',ENTREGADO:'asistio',ENTREGADA:'asistio'}[estadoU.trim()]||'';
     return cabG+`
     <div class="cita ${cls}${estadoU.trim()==='EN ANALISIS'?' en-analisis':''}${semCls}" data-id="${esc(s.id)}">
@@ -1839,7 +1841,14 @@ function render(){
         <div class="c-chips"><span class="c-oc">OC ${esc(s.oc)}</span><span class="pill est-${estCls}">${esc(estadoU.trim()==='EN ANALISIS'?'EN ANÁLISIS':s.estado)}</span>${chipsCita_(s,estadoU,CERRADA||AVANZADA)}</div>
       </div>
       <div class="c-qty"><b>${num(s.cant_unidades)}</b> u<small>${num(s.cant_bultos)} bultos · ${num(s.cant_pallets)} pallets</small></div>
-      <div class="c-fec">${semModo?'<div class="sem-hora">'+(fAge?fmtDM_(fAge):'')+(s.hora_confirmada?' · '+esc(String(s.hora_confirmada).slice(0,5)):'')+'</div><span class="sem-chip">'+esc(s._sem.chip)+'</span><br>':''}<span class="c-lbl">Pedida para</span> <b>${fSol?fmtDM_(fSol):'—'}</b><small>${fAge?('agendada '+fmtDM_(fAge)+(s.hora_confirmada?' · '+esc(String(s.hora_confirmada).slice(0,5)):'')):'sin agendar'}${s.marca_temporal?' · pidió '+fmtDM_(String(s.marca_temporal).slice(0,10)):''}</small>${vencHtml}</div>
+      <div class="c-fec">${semModo?'<div class="sem-hora">'+(fAge?fmtDM_(fAge):'')+(s.hora_confirmada?' · '+esc(String(s.hora_confirmada).slice(0,5)):'')+'</div><span class="sem-chip">'+esc(s._sem.chip)+'</span><br>':''}${(()=>{ /* 09-dic-2026 · pedido de Recepción: la fecha agendada va primero y en negrita; lo pedido, debajo y en pequeño */
+        const hora=s.hora_confirmada?' · '+esc(String(s.hora_confirmada).slice(0,5)):'';
+        const pidio=s.marca_temporal?' · pidió '+fmtDM_(String(s.marca_temporal).slice(0,10)):'';
+        const pedida='pedida para '+(fSol?fmtDM_(fSol):'—')+pidio;
+        if(semModo) return '<small>'+pedida+'</small>';
+        if(fAge) return '<span class="c-lbl">Agendada</span> <b class="c-age">'+fmtDM_(fAge)+hora+'</b><small>'+pedida+'</small>';
+        return '<span class="c-lbl">Pedida para</span> <b>'+(fSol?fmtDM_(fSol):'—')+'</b><small>sin agendar'+pidio+'</small>';
+      })()}${vencHtml}</div>
       ${senalHtml}
       ${estadoU.trim()==='ASISTIO'?asiEvHtml_(s,idx):''}
       <div class="acciones">${accionesCompactas_(acciones)}</div>
